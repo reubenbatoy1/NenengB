@@ -1,0 +1,232 @@
+.section {
+  background-color: #faf5ed;
+  padding: 60px 40px 80px;
+}
+
+.headerWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.headerContent {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #2d5a1b;
+  margin-bottom: 16px;
+}
+
+.description {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #5a3d24;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.toggleBtn {
+  background-color: transparent;
+  color: #3d2b1f;
+  border: 1px solid rgba(61, 43, 31, 0.2);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 10px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.toggleBtn:hover {
+  background-color: rgba(61, 43, 31, 0.05);
+  border-color: #3d2b1f;
+}
+
+.arrow {
+  font-size: 10px;
+  transition: transform 0.3s ease;
+}
+
+.arrowUp {
+  transform: rotate(180deg);
+}
+
+/* Collapsible Grid */
+.gridContainer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out;
+  opacity: 0;
+}
+
+.gridOpen {
+  max-height: 2000px; /* arbitrary large height for 3 rows */
+  opacity: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Card Styling - matching BestSellers */
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(61, 43, 31, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(61, 43, 31, 0.12);
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background-color: #e6dfd3; /* Placeholder bg */
+  overflow: hidden;
+}
+
+.productImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .productImage {
+  transform: scale(1.06);
+}
+
+.placeholderImage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e6dfd3;
+  color: #8c7b6c;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Badges */
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  z-index: 2;
+  color: #fff;
+}
+
+.badgeGreen {
+  background-color: #1b4311;
+}
+
+.badgeDark {
+  background-color: #1a1a1a;
+}
+
+.cardBody {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.productName {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2d5a1b;
+  line-height: 1.2;
+}
+
+.productDesc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: #7b6250;
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.price {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1208;
+  margin-top: auto;
+}
+
+.viewBtn {
+  margin-top: 10px;
+  background-color: #8a5a3a;
+  color: #faf5ed;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 10px 24px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.viewBtn:hover {
+  background-color: #6b4226;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 580px) {
+  .section {
+    padding: 48px 24px 60px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+  .description {
+    font-size: 0.9rem;
+  }
+  .description br {
+    display: none;
+  }
+}

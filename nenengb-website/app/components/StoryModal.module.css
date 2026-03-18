@@ -1,0 +1,238 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(26, 18, 8, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.modal {
+  background-color: #faf5ed;
+  border-radius: 24px;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  position: relative;
+  box-shadow: 0 24px 48px rgba(26, 18, 8, 0.2);
+  animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #ffffff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #3d2b1f;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(61, 43, 31, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.closeBtn:hover {
+  transform: scale(1.08);
+  background-color: #f3ebe0;
+}
+
+.contentWrap {
+  display: flex;
+  height: 100%;
+  max-height: calc(90vh - 48px); /* Account for some vertical spacing */
+}
+
+/* Left Image Box */
+.imageSection {
+  flex: 0 0 45%;
+  position: relative;
+  background-color: #eaddc5;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.decorLeaf {
+  position: absolute;
+  bottom: -40px;
+  right: -50px;
+  z-index: 2;
+  opacity: 0.85;
+  pointer-events: none;
+  transform: rotate(-15deg);
+}
+
+.decorImg {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Right Story Section */
+.storySection {
+  flex: 1;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  /* Custom scrollbar for an elegant feel */
+  scrollbar-width: thin;
+  scrollbar-color: #8a5a3a #faf5ed;
+}
+
+.storySection::-webkit-scrollbar {
+  width: 6px;
+}
+
+.storySection::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.storySection::-webkit-scrollbar-thumb {
+  background-color: rgba(138, 90, 58, 0.4);
+  border-radius: 10px;
+}
+
+.headerBlock {
+  margin-bottom: 32px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #2d5a1b;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.decorativeLine {
+  width: 60px;
+  height: 3px;
+  background-color: #8a5a3a;
+  border-radius: 2px;
+}
+
+.textScroll {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.paragraph {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #4a3b32;
+}
+
+/* Elegant drop cap for the first paragraph */
+.dropcap {
+  float: left;
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  padding-right: 8px;
+  padding-top: 6px;
+  color: #2d5a1b;
+  font-weight: 700;
+}
+
+.highlightText {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #2d5a1b;
+  font-weight: 600;
+  font-style: italic;
+  margin: 16px 0;
+  padding-left: 20px;
+  border-left: 3px solid #8a5a3a;
+}
+
+.signatureBlock {
+  margin-top: 24px;
+}
+
+.signOff {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #8a5a3a;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.signatureName {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2d5a1b;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .modal {
+    max-width: 680px;
+  }
+  .contentWrap {
+    flex-direction: column;
+  }
+  
+  .imageSection {
+    flex: none;
+    height: 300px;
+  }
+
+  .decorLeaf {
+    display: none;
+  }
+
+  .storySection {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 580px) {
+  .overlay {
+    padding: 16px;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+
+  .paragraph {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,154 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: #faf5ed;
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 2px 20px rgba(61, 43, 31, 0.12);
+    background-color: rgba(250, 245, 237, 0.97);
+    backdrop-filter: blur(8px);
+}
+
+.inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logoWrap {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo {
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.navLink {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #3d2b1f;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #2d5a1b;
+    border-radius: 2px;
+    transition: width 0.25s ease;
+}
+
+.navLink:hover {
+    color: #2d5a1b;
+}
+
+.navLink:hover::after {
+    width: 100%;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #3d2b1f;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.bar1Open {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.bar2Open {
+    opacity: 0;
+}
+
+.bar3Open {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile Menu */
+.mobileMenu {
+    display: none;
+    flex-direction: column;
+    background-color: #faf5ed;
+    border-top: 1px solid rgba(61, 43, 31, 0.1);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s ease;
+}
+
+.mobileMenuOpen {
+    max-height: 400px;
+    padding: 12px 0 16px;
+}
+
+.mobileNavLink {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #3d2b1f;
+    text-decoration: none;
+    padding: 12px 32px;
+    border-bottom: 1px solid rgba(61, 43, 31, 0.07);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobileNavLink:hover {
+    background-color: rgba(45, 90, 27, 0.08);
+    color: #2d5a1b;
+}
+
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .mobileMenu {
+        display: flex;
+    }
+
+    .inner {
+        padding: 10px 20px;
+    }
+}
